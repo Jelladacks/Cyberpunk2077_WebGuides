@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>전설이 될 용병들을 위한 안내서 | 사이버펑크 2077 엔딩 가이드</title>
+    <meta name="description" content="사이버펑크 2077 본편 6개 결말과 팬텀 리버티 4개 결말, 탑 엔딩까지. 모든 엔딩 분기 조건을 한곳에 정리한 가이드.">
+    <link rel="icon" type="image/png" sizes="48x48" href="images/icon_mini.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+      :root{--y:#fcee0a;--c:#00f0ff;--r:#ff003c;--bg:#06060b;--pn:#0c0c15;--ln:#24243a;--tx:#ecebf4;--mt:#8b8aa3}
+      *{box-sizing:border-box;margin:0;padding:0}
+      html,body{height:100%}
+      body{background:var(--bg);color:var(--tx);font-family:'Noto Sans KR',sans-serif;overflow-x:hidden;
+      background-image:linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.05) 1px,transparent 1px);background-size:40px 40px}
+      body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+      background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+      .wrap{padding:34px 22px 26px;max-width:1240px;margin:0 auto}
+      .tag{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.32em;color:var(--c);font-size:13px;text-align:center}
+      .tag:before{content:"▚ "}
+      h1{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(34px,6vw,62px);color:var(--y);text-align:center;
+      margin:8px 0 6px;position:relative;text-shadow:3px 0 0 var(--r),-2px 0 0 var(--c);line-height:1.1}
+      h1:before,h1:after{content:attr(data-t);position:absolute;left:0;right:0;top:0;overflow:hidden}
+      h1:before{color:var(--c);animation:g1 3.2s infinite steps(1);clip-path:inset(0 0 60% 0)}
+      h1:after{color:var(--r);animation:g2 2.7s infinite steps(1);clip-path:inset(55% 0 0 0)}
+      @keyframes g1{0%,92%{transform:none;opacity:0}93%{transform:translate(-6px,-2px);opacity:.9}96%{transform:translate(5px,1px);opacity:.9}}
+      @keyframes g2{0%,88%{transform:none;opacity:0}89%{transform:translate(6px,2px);opacity:.9}94%{transform:translate(-4px,0);opacity:.9}}
+      .sub{text-align:center;color:var(--mt);font-size:14px;max-width:640px;margin:0 auto 26px;line-height:1.7}
+      .bar{height:2px;width:160px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--y),transparent)}
+      .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 18px;justify-content:safe center}
+      .row::-webkit-scrollbar{height:6px}.row::-webkit-scrollbar-thumb{background:var(--y)}
+      .card{--a:var(--y);flex:1 1 0;min-width:150px;max-width:190px;height:310px;scroll-snap-align:center;cursor:pointer;position:relative;
+      background:linear-gradient(170deg,#12121f 0%,var(--pn) 60%);border:0;color:inherit;text-align:left;padding:16px 14px;
+      clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+      transition:transform .25s,filter .25s;display:flex;flex-direction:column;font:inherit}
+      .card:before{content:"";position:absolute;inset:0;padding:1.5px;background:linear-gradient(160deg,var(--a),transparent 45%,transparent 60%,var(--a));
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+      clip-path:inherit;pointer-events:none}
+      .card:hover,.card:focus-visible{transform:translateY(-8px);filter:drop-shadow(0 0 14px var(--a));outline:none}
+      .num{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--a)}
+      .glyph{width:64px;height:64px;margin:18px auto 14px;stroke:var(--a);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+      filter:drop-shadow(0 0 6px var(--a))}
+      .ko{font-family:'Black Han Sans',sans-serif;font-size:22px;word-break:keep-all;text-align:center}
+      .en{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--mt);text-align:center;margin-top:2px}
+      .rt{margin-top:auto;font-size:12px;color:var(--a);border-top:1px dashed var(--ln);padding-top:10px;text-align:center}
+      .cta{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--mt);text-align:center;margin-top:6px}
+      .card:hover .cta{color:var(--a)}
+      /* overlay */
+      .ov{position:fixed;inset:0;z-index:40;background:rgba(3,3,8,.8);backdrop-filter:blur(4px);display:none}
+      .ov.on{display:block}
+      .det{--a:var(--y);position:absolute;inset:14px;max-width:880px;margin:auto;height:fit-content;max-height:calc(100% - 28px);background:linear-gradient(170deg,#141424,#0a0a12 70%);
+      clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));overflow:auto;padding:26px 30px 30px;
+      box-shadow:inset 0 0 0 1.5px var(--a);transform-origin:top left}
+      .det::-webkit-scrollbar{width:6px}.det::-webkit-scrollbar-thumb{background:var(--a)}
+      .dh{display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--ln);padding-bottom:16px;margin-bottom:18px}
+      .dh .glyph{margin:0;width:70px;height:70px;flex:none}
+      .dh .ko{font-size:clamp(28px,4vw,40px);text-align:left;color:var(--a);line-height:1.1}
+      .dh .en{text-align:left;font-size:13px}
+      .dh .num{font-size:13px}
+      .x{margin-left:auto;align-self:flex-start;background:none;border:1px solid var(--a);color:var(--a);font-family:'Rajdhani',sans-serif;
+      font-weight:700;letter-spacing:.15em;padding:6px 12px;cursor:pointer;font-size:13px}
+      .x:hover{background:var(--a);color:#000}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      @media(max-width:640px){.grid{grid-template-columns:1fr}.det{padding:20px 18px}}
+      .blk h3{font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:.28em;color:var(--a);margin-bottom:10px;font-weight:700}
+      .blk h3:before{content:"// "}
+      .blk ul,.blk ol{padding-left:0;list-style:none;font-size:14.5px;line-height:1.7}
+      .blk li{position:relative;padding-left:24px;margin-bottom:7px}
+      .blk ul li:before{content:"▸";position:absolute;left:4px;color:var(--a)}
+      .blk ol{counter-reset:s}
+      .blk ol li{counter-increment:s}
+      .blk ol li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--a)}
+      .blk b{color:#fff;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--a) 40%,transparent) 0)}
+      .full{grid-column:1/-1}
+      .spo{position:relative;cursor:pointer;background:rgba(255,255,255,.03);border-left:3px solid var(--a);padding:12px 14px;font-size:14.5px;line-height:1.7}
+      .spo span{filter:blur(7px);transition:filter .3s;user-select:none}
+      .spo.open span{filter:none;user-select:auto}
+      .spo:after{content:"SPOILER · 클릭해서 해독";position:absolute;inset:0;display:grid;place-items:center;font-family:'Rajdhani',sans-serif;
+      letter-spacing:.2em;font-size:12px;color:var(--a);font-weight:700}
+      .spo.open:after{display:none}
+      .plain{background:rgba(255,255,255,.03);border-left:3px solid var(--a);padding:12px 14px;font-size:14.5px;line-height:1.7}
+      .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+      .chip{font-size:13px;padding:7px 12px;border:1px solid var(--ln);background:#0e0e18}
+      .chip em{font-style:normal;color:var(--a);font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.12em;margin-right:8px}
+      @media (prefers-reduced-motion:reduce){h1:before,h1:after{animation:none}}
+
+      html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+      nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:6px;padding:0 18px;height:52px;
+      background:rgba(6,6,11,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+      nav .logo{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.25em;color:var(--y);margin-right:auto;font-size:14px;text-decoration:none}
+      nav .logo span{color:var(--r)}
+      nav a.l{font-family:'Rajdhani','Noto Sans KR',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--mt);text-decoration:none;
+      padding:6px 12px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:color .2s}
+      nav a.l:hover{color:var(--tx)}
+      nav a.l.on{color:#000;background:var(--y)}
+      @media(max-width:560px){nav .logo{display:none}nav{justify-content:center}nav a.l{padding:6px 8px;font-size:12px}}
+      /* screens */
+      .screen{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;visibility:hidden;z-index:1;
+      scrollbar-width:none;-ms-overflow-style:none}
+      .screen::-webkit-scrollbar{display:none}
+      .screen.active{visibility:visible;z-index:2}
+      .screen>.inner{margin:auto 0;width:100%}
+      .screen .wrap{padding:84px 22px 44px}
+      .screen>.edge{position:absolute;top:52px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 22px,transparent 22px 34px);opacity:.85}
+      .hero{align-items:center;justify-content:center;text-align:center;padding:80px 20px 40px}
+      .hero:before{content:"";position:fixed;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(ellipse at center,rgba(252,238,10,.16),transparent 60%);pointer-events:none}
+      .hero h1{font-size:clamp(30px,6.4vw,78px)}
+      .k{font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.5em;color:var(--r);font-size:13px;margin-bottom:6px}
+      .down{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:'Rajdhani',sans-serif;letter-spacing:.3em;font-size:12px;color:var(--mt);
+      animation:b 1.6s infinite;text-decoration:none;background:none;border:0;cursor:pointer}
+      @keyframes b{50%{margin-bottom:-6px;color:var(--y)}}
+      .pager{position:fixed;right:18px;bottom:18px;z-index:30;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.2em;font-size:12px;color:var(--mt)}
+      .pager b{color:var(--y);font-size:15px}
+      footer{padding:22px 22px 30px;text-align:center;color:var(--mt);font-size:12px;line-height:1.9;border-top:1px solid var(--ln);margin-top:10px}
+      footer b{font-family:'Rajdhani',sans-serif;letter-spacing:.3em;color:var(--y)}
+      /* glitch transition */
+      .screen.g-out{animation:gOut .46s steps(1,end) forwards}
+      .screen.g-in{animation:gIn .52s steps(1,end) forwards}
+      @keyframes gOut{
+      0%{transform:none;clip-path:inset(0);filter:none}
+      12%{transform:translateX(-14px) skewX(-6deg);clip-path:inset(8% 0 52% 0);filter:drop-shadow(5px 0 0 #ff003c) drop-shadow(-5px 0 0 #00f0ff) saturate(2)}
+      24%{transform:translateX(20px);clip-path:inset(38% 0 18% 0);filter:drop-shadow(-7px 0 0 #ff003c) drop-shadow(7px 0 0 #00f0ff) contrast(1.8)}
+      36%{transform:translate(-6px,3px);clip-path:inset(0 0 68% 0);filter:invert(.12) hue-rotate(60deg)}
+      50%{transform:translateX(26px) scaleY(1.05);clip-path:inset(62% 0 6% 0);filter:drop-shadow(9px 0 0 #fcee0a) brightness(1.6)}
+      64%{transform:translateX(-30px) scaleX(1.08);clip-path:inset(30% 0 44% 0);filter:drop-shadow(-9px 0 0 #00f0ff)}
+      78%{transform:scaleX(1.2);clip-path:inset(47% 0 47% 0);filter:brightness(2.4)}
+      90%{transform:scaleX(1.5);clip-path:inset(49.6% 0 49.6% 0);filter:brightness(3)}
+      100%{transform:scaleX(1.5);clip-path:inset(50% 0 50% 0);opacity:0}}
+      @keyframes gIn{
+      0%{transform:scaleX(1.5);clip-path:inset(49.6% 0 49.6% 0);filter:brightness(3)}
+      12%{transform:scaleX(1.1);clip-path:inset(44% 0 44% 0);filter:brightness(2)}
+      24%{transform:translateX(24px);clip-path:inset(20% 0 52% 0);filter:drop-shadow(8px 0 0 #ff003c) drop-shadow(-8px 0 0 #00f0ff)}
+      36%{transform:translateX(-18px) skewX(5deg);clip-path:inset(52% 0 8% 0);filter:drop-shadow(-6px 0 0 #fcee0a) saturate(2.5)}
+      48%{transform:translateX(10px);clip-path:inset(0 0 30% 0);filter:drop-shadow(5px 0 0 #ff003c) drop-shadow(-5px 0 0 #00f0ff)}
+      60%{transform:translateX(-6px);clip-path:inset(12% 0 0 0);filter:hue-rotate(-40deg)}
+      74%{transform:translateX(3px);clip-path:inset(0);filter:drop-shadow(3px 0 0 #ff003c) drop-shadow(-3px 0 0 #00f0ff)}
+      86%{transform:translateX(-2px);clip-path:inset(0);filter:none}
+      100%{transform:none;clip-path:none;filter:none}}
+      .fx{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+      .fx i{position:absolute;left:0;right:0;mix-blend-mode:screen;animation:bar .9s steps(1,end) forwards}
+      @keyframes bar{20%{opacity:.1;transform:translateX(var(--dx))}35%{transform:translateX(calc(var(--dx)*-1))}55%{opacity:.15}70%{transform:none}100%{opacity:0}}
+      .fx .noise{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px);animation:nz .9s steps(6) forwards}
+      @keyframes nz{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-30px);opacity:0}}
+      @media (prefers-reduced-motion:reduce){.screen.g-out{animation:fo .25s forwards}.screen.g-in{animation:fi .25s forwards}.fx{display:none}}
+      @keyframes fo{to{opacity:0}}@keyframes fi{from{opacity:0}}
+      /* free cars carousel */
+      nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+      .cwrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;max-width:1240px;margin:0 auto}
+      .car{--a:var(--y);width:100%;max-width:1120px;margin:0 auto}
+      .cbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+      .chipf{font-family:'Rajdhani','Noto Sans KR',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--mt);background:#0e0e18;
+      border:1px solid var(--ln);padding:6px 12px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+      .chipf:hover{color:var(--tx)}.chipf.on{background:var(--y);color:#000;border-color:var(--y)}
+      .cprog{margin-left:auto;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--mt);display:flex;align-items:center;gap:10px}
+      .cprog b{color:var(--y);font-size:15px}
+      .cprog i{display:block;width:110px;height:4px;background:var(--ln)}.cprog i span{display:block;height:100%;background:var(--y);transition:width .4s}
+      .cstage{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:stretch}
+      .cview{position:relative;aspect-ratio:16/9;max-height:46vh;width:100%;overflow:hidden;background:#05050a;
+      clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));box-shadow:inset 0 0 0 1.5px var(--a)}
+      .cbg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.28) saturate(1.2)}
+      .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+      .cview:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+      .cview.sw{animation:gIn .48s steps(1,end)}
+      .carr{width:46px;height:96px;border:0;cursor:pointer;background:#0e0e18;color:var(--y);font-size:18px;font-family:'Rajdhani',sans-serif;font-weight:700;
+      box-shadow:inset 0 0 0 1px var(--ln);transition:background .2s,color .2s}
+      .carr.p{clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}.carr.n{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+      .carr:hover{background:var(--y);color:#000}
+      @media(max-width:820px){.cwrap{gap:6px}.carr{width:26px;height:64px;font-size:12px}.carr.p{clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}.carr.n{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}}
+      .cnum{position:absolute;left:16px;top:12px;z-index:2;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.2em;font-size:12px;color:#000;background:var(--a);padding:3px 9px}
+      .cinfo{display:flex;flex-direction:column;background:linear-gradient(170deg,#12121f,var(--pn) 70%);padding:22px 22px 20px;position:relative;
+      clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));box-shadow:inset 0 0 0 1px var(--ln)}
+      .cinfo .ko{font-size:clamp(22px,2.4vw,30px);text-align:left;color:var(--a);line-height:1.2;word-break:keep-all}
+      .cinfo .en{text-align:left;margin:4px 0 12px}
+      .ctags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+      .ctags span{font-size:11.5px;padding:3px 8px;border:1px solid var(--a);color:var(--a)}
+      .csum{font-size:14px;line-height:1.7;color:var(--tx);border-left:3px solid var(--a);padding:8px 12px;background:rgba(255,255,255,.03)}
+      .csum small{display:block;font-family:'Rajdhani',sans-serif;letter-spacing:.2em;color:var(--mt);font-size:11px;margin-bottom:2px}
+      .cbtns{display:flex;gap:8px;margin-top:auto;padding-top:16px}
+      .cbtn{flex:1;font-family:'Rajdhani','Noto Sans KR',sans-serif;font-weight:700;letter-spacing:.1em;font-size:13px;padding:10px 12px;cursor:pointer;
+      border:1px solid var(--a);background:none;color:var(--a)}
+      .cbtn:hover,.cbtn.primary{background:var(--a);color:#000}.cbtn.primary:hover{filter:brightness(1.15)}
+      .cbtn.got{background:rgba(57,255,136,.12);border-color:#39ff88;color:#39ff88}
+      .cthumbs{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin;scrollbar-color:var(--y) transparent}
+      .cthumbs::-webkit-scrollbar{height:4px}.cthumbs::-webkit-scrollbar-thumb{background:var(--y)}
+      .cth{flex:none;width:96px;height:54px;border:0;padding:0;cursor:pointer;position:relative;background:#05050a center/cover;opacity:.45;filter:grayscale(.7);
+      transition:opacity .2s,filter .2s;box-shadow:inset 0 0 0 1px var(--ln)}
+      .cth:hover{opacity:.85;filter:none}.cth.on{opacity:1;filter:none;box-shadow:inset 0 0 0 2px var(--y)}
+      .cth.got:after{content:"✓";position:absolute;right:3px;top:1px;font-size:11px;font-weight:700;color:#000;background:#39ff88;width:15px;height:15px;line-height:15px;text-align:center}
+      .cempty{padding:40px;text-align:center;color:var(--mt)}
+      @media(max-width:820px){.cstage{grid-template-columns:1fr}.cview{max-height:none}.cinfo{padding:16px}.cprog{margin-left:0;width:100%}}
+      /* phantom liberty red theme */
+      #pl{--y:#ff003c;--c:#a5a5a5;--r:#fcee0a}
+      #pl .edge{background:repeating-linear-gradient(90deg,#ff003c 0 22px,transparent 22px 34px)}
+      body{transition:background-color .4s}
+      body[data-sec="pl"]{background-color:#0b0407;background-image:linear-gradient(rgba(255,0,60,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,60,.06) 1px,transparent 1px)}
+      body[data-sec="pl"] nav a.l.on{background:#ff003c;color:#fff}
+      body[data-sec="pl"] nav .logo{color:#ff003c}body[data-sec="pl"] nav .logo span{color:#fcee0a}
+      body[data-sec="pl"] .pager b{color:#ff003c}
+      /* romance photo cards */
+      .row[data-sec="love"] .card{min-width:200px;max-width:260px;height:380px}
+      .card .ph{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;opacity:.18;filter:grayscale(1) contrast(1.15);
+      transition:opacity .4s,filter .4s,transform .6s;z-index:0;pointer-events:none}
+      .card .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,11,.15) 0%,rgba(6,6,11,0) 35%,rgba(6,6,11,.85) 72%,rgba(6,6,11,.97) 100%)}
+      .card>*:not(.ph){position:relative;z-index:1}
+      .card:before{z-index:2}
+      .card .glyph{transition:opacity .3s}
+      .card:hover .ph,.card:focus-visible .ph{opacity:1;filter:none;transform:scale(1.04)}
+      .card.has-ph:hover .glyph,.card.has-ph:focus-visible .glyph{opacity:0}
+      .card.has-ph .ko{text-shadow:0 2px 8px #000}
+      .card.has-ph .ko{margin-top:auto}.card.has-ph .rt{margin-top:10px}
+      .card.has-ph .ph:after{background:linear-gradient(180deg,rgba(6,6,11,.1) 0%,rgba(6,6,11,0) 40%,rgba(6,6,11,.88) 76%,rgba(6,6,11,.97) 100%)}
+      .dimg{position:absolute;top:0;right:0;width:46%;height:230px;background-size:cover;opacity:.5;pointer-events:none;
+      -webkit-mask:linear-gradient(90deg,transparent,#000 60%),linear-gradient(180deg,#000 40%,transparent);-webkit-mask-composite:source-in;
+      mask:linear-gradient(90deg,transparent,#000 60%) intersect,linear-gradient(180deg,#000 40%,transparent)}
+      .det>*:not(.dimg){position:relative}
+      @media(max-width:640px){.dimg{width:70%;height:170px;opacity:.35}}
+      #love h1{font-size:clamp(26px,4.4vw,54px);letter-spacing:.01em}
+      .eng{display:block;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.08em;color:var(--mt);line-height:1.3;margin-bottom:2px}
+      @media(max-width:560px){nav a.l{padding:6px 6px;font-size:11px;letter-spacing:0}}
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a class="logo" href="#top">NC<span>//</span>LEGENDS</a>
+      <a class="l" href="#top">메인</a><a class="l" href="#base">본편 엔딩</a><a class="l" href="#love">연애</a><a class="l" href="#info">데이터</a><a class="l" href="#cars">무료 차량</a><a class="l" href="#pl">팬텀 리버티</a>
+    </nav>
+    <header class="screen hero" id="top">
+      <div class="k">CYBERPUNK 2077 · ENDING GUIDE</div>
+      <div class="tag">NIGHT CITY // EST. 2077</div>
+      <h1 data-t="전설이 될 용병들을 위한 안내서">전설이 될 용병들을 위한 안내서</h1>
+      <div class="bar"></div>
+      <p class="sub">본편 6개 결말부터 팬텀 리버티 4개 결말과 「탑」까지.<br>모든 분기 조건을 한곳에</p>
+      <button class="down">SCROLL ▾</button>
+    </header>
+    <section class="screen" id="base"><div class="edge"></div><div class="inner"><div class="wrap">
+      <div class="tag">SECTION 01 // BASE GAME</div>
+      <h1 data-t="어떤 전설로 남을 것인가">어떤 전설로 남을 것인가</h1>
+      <div class="bar"></div>
+      <p class="sub">카드를 눌러 메인 스토리 엔딩의 정보를 확인합니다. 모든 분기는 메인 임무 「Nocturne Op55N1」, 미스티의 에소테리카 옥상에서 갈립니다. </p>
+      <div class="row" data-sec="base"></div>
+      </div></div>
+    </section>
+    <section class="screen" id="love"><div class="edge"></div><div class="inner"><div class="wrap">
+      <div class="tag">SECTION 02 // ROMANCE</div>
+      <h1 data-t="I Really Want to Stay at Your House">I Really Want to Stay at Your House</h1>
+      <div class="bar"></div>
+      <p class="sub">엔딩 전에 챙겨 두면 좋은 연애. 연인이 있으면 일부 엔딩의 에필로그가 달라집니다.<br>V의 체형·목소리에 따라 만날 수 있는 상대가 다릅니다.</p>
+      <div class="row" data-sec="love"></div>
+      </div></div>
+    </section>
+    <section class="screen" id="info"><div class="edge"></div><div class="inner"><div class="wrap">
+      <div class="tag">SECTION 03 // DATA SHARDS</div>
+      <h1 data-t="알아두면 좋은 것들">알아두면 좋은 것들</h1>
+      <div class="bar"></div>
+      <p class="sub">엔딩 전에 챙겨야 할 데이터.</p>
+      <div class="row" data-sec="info"></div>
+      </div></div>
+    </section>
+    <section class="screen" id="cars"><div class="edge"></div><div class="inner"><div class="wrap">
+      <div class="tag">SECTION 04 // FREE RIDES</div>
+      <h1 data-t="무료 이동수단 리스트">무료 이동수단 리스트</h1>
+      <div class="bar"></div>
+      <p class="sub">돈을 쓰지 않고 차고에 들일 수 있는 차량과 바이크 23대. 좌우로 넘겨 보고, 받은 차량은 체크해 두세요.</p>
+      <div class="cwrap"><button class="carr p" id="cprev" aria-label="이전 차량">◀</button>
+      <div class="car" id="car">
+        <div class="cbar" id="cfil"></div>
+        <div class="cstage">
+          <div class="cview" id="cview"><div class="cbg" id="cbg"></div><img class="cimg" id="cimg" alt=""><div class="cnum" id="cnum"></div></div>
+          <div class="cinfo" id="cinfo"></div>
+        </div>
+        <div class="cthumbs" id="cthumbs"></div>
+      </div>
+      <button class="carr n" id="cnext" aria-label="다음 차량">▶</button></div>
+      </div></div>
+    </section>
+    <section class="screen" id="pl"><div class="edge"></div><div class="inner"><div class="wrap">
+      <div class="tag">SECTION 05 // PHANTOM LIBERTY</div>
+      <h1 data-t="도그타운의 선택">도그타운의 선택</h1>
+      <div class="bar"></div>
+      <p class="sub">첫 갈림길은 메인 DLC 임무 「Firestarter」. 누구를 도울 것인가.</p>
+      <div class="row" data-sec="pl"></div>
+      </div><footer><b>END OF TRANSMISSION</b><br>
+      이 페이지는 팬이 만든 비공식 가이드이며 CD PROJEKT RED와 관련이 없습니다.<br>
+      결말 내용은 스포일러 방지를 위해 가려져 있습니다. 게임 버전에 따라 세부 조건이 달라질 수 있습니다.</footer></div>
+    </section>
+    <div class="pager"><b id="pgn">01</b> / <span id="pgt">05</span></div>
+    <div class="fx" id="fx"></div>
+    <div class="ov" id="ov"><div class="det" id="det" role="dialog" aria-modal="true"></div></div>
+
+    <script>
+    
+    const G={"devil": "<path d=\"M16 20 Q28 14 40 20 L28 48 Z\"/><path d=\"M16 20 Q8 12 12 4 Q14 14 20 17 M40 20 Q48 12 44 4 Q42 14 36 17\"/><path d=\"M22 26 l4 3 M34 26 l-4 3\"/>",
+             "star": "<path d=\"M28 6 L33 22 L50 22 L36 32 L41 48 L28 38 L15 48 L20 32 L6 22 L23 22 Z\"/>", 
+             "sun": "<circle cx=\"28\" cy=\"28\" r=\"10\"/><path d=\"M28 4v8M28 44v8M4 28h8M44 28h8M11 11l6 6M39 39l6 6M45 11l-6 6M17 39l-6 6\"/>",
+             "temper": "<path d=\"M14 10h28M14 46h28M18 10 Q18 28 28 28 Q38 28 38 10 M18 46 Q18 28 28 28 Q38 28 38 46\"/>", 
+             "reaper": "<path d=\"M12 46 L36 10 M36 10 Q50 14 48 30 Q42 20 32 16\"/><circle cx=\"20\" cy=\"22\" r=\"4\"/>", 
+             "null": "<path d=\"M8 28h14M34 28h14\"/><circle cx=\"28\" cy=\"28\" r=\"20\"/><path d=\"M14 42 L42 14\"/>", 
+             "wands": "<path d=\"M12 18 L18 8 L28 14 L38 8 L44 18 L40 24 H16 Z\"/><path d=\"M28 28 L28 50 M24 50 h8 M28 32 q6 2 6 6\"/>", 
+             "swords": "<path d=\"M12 18 L18 8 L28 14 L38 8 L44 18 L40 24 H16 Z\"/><path d=\"M28 28 L28 46 M22 40 h12 M28 46 l-3 6 h6 z\"/>", 
+             "pentacles": "<path d=\"M12 18 L18 8 L28 14 L38 8 L44 18 L40 24 H16 Z\"/><circle cx=\"28\" cy=\"39\" r=\"11\"/><path d=\"M28 30 l3 7 h7 l-6 4 l2 7 l-6 -4 l-6 4 l2 -7 l-6 -4 h7 z\"/>", 
+             "cups": "<path d=\"M12 18 L18 8 L28 14 L38 8 L44 18 L40 24 H16 Z\"/><path d=\"M18 30 h20 q0 12 -10 14 q-10 -2 -10 -14 M28 44 v6 M22 52 h12\"/>", 
+             "tower": "<path d=\"M20 50 V18 L28 8 L36 18 V50 Z M16 50 h24 M24 26 h8 M24 34 h8\"/><path d=\"M40 6 L34 16 L40 16 L34 26\" />", 
+             "save": "<path d=\"M10 10 h30 l6 6 v30 h-36 z M18 10 v12 h18 v-12 M18 46 v-14 h20 v14\"/>", 
+             "heart": "<path d=\"M28 46 L10 28 Q4 18 14 12 Q22 8 28 18 Q34 8 42 12 Q52 18 46 28 Z\"/>", 
+             "trophy": "<path d=\"M18 8 h20 v12 q0 12 -10 12 q-10 0 -10 -12 z M18 12 h-8 q0 10 8 10 M38 12 h8 q0 10 -8 10 M28 32 v10 M20 48 h16 v-6 h-16 z\"/>", 
+             "fish": "<path d=\"M6 28 Q20 12 38 28 Q20 44 6 28 Z M38 28 L50 18 L50 38 Z\"/><circle cx=\"16\" cy=\"26\" r=\"2\"/>", "wheel": "<circle cx=\"28\" cy=\"28\" r=\"20\"/><circle cx=\"28\" cy=\"28\" r=\"5\"/><path d=\"M28 23 V8 M23.5 30.5 L11 38 M32.5 30.5 L45 38\"/>", "badge": "<path d=\"M28 6 L46 12 V28 Q46 42 28 50 Q10 42 10 28 V12 Z\"/><path d=\"M28 18 l3 7 h7 l-6 4 l2 7 l-6 -4 l-6 4 l2 -7 l-6 -4 h7 z\"/>", "guitar": "<path d=\"M38 10 L46 18 M42 14 L24 32\"/><path d=\"M24 32 Q30 38 24 44 Q16 52 10 46 Q4 40 12 32 Q18 26 24 32 Z\"/><circle cx=\"17\" cy=\"39\" r=\"3\"/>", 
+             "route": "<circle cx=\"12\" cy=\"44\" r=\"5\"/><circle cx=\"44\" cy=\"12\" r=\"5\"/><path d=\"M16 40 Q28 36 24 28 Q20 20 40 16\"/>"};
+             
+    const DATA={"base": 
+                  {"cards": [
+                      {"id": "devil", "num": "XV", "ko": "악마", "en": "THE DEVIL", "route": "아라사카 루트", "color": "#ff003c", "glyph": "devil", 
+                          "req": ["조건 없음. 누구나 선택 가능"], 
+                          "steps": ["옥상에서 조니와 대화할 때 <b>하나코(아라사카)를 믿는</b> 선택을 한다.", "하나코와 함께 아라사카 측 작전을 진행한다.", "미코시에서 V가 <b>자기 몸으로 돌아가는</b> 쪽을 고른다."], 
+                          "end": "V는 아라사카의 손에 맡겨지고, 마지막에 몸과 의식에 관한 계약 앞에서 다시 한 번 선택하게 된다.", 
+                          "ach": "The Devil", 
+                          "tip": "가장 쉽게 볼 수 있지만, 동료들과 함께하지 않는 유일한 루트다."}, 
+                      {"id": "star", "num": "XVII", "ko": "별", "en": "THE STAR", "route": "팬앰 루트", "color": "#00f0ff", "glyph": "star", 
+                          "req": ["팬앰 보조 임무를 끝까지 완료", "「Riders on the Storm / 폭풍의 기수들」", "「With a Little Help from My Friends / 친구의 작은 도움」", "「Queen of the Highway / 도로의 여왕」"], 
+                          "steps": ["옥상에서 <b>팬앰에게 도움을 요청</b>한다.", "알데칼도와 함께 아라사카 타워로 향한다.", "미코시에서 <b>V가 몸으로 돌아가는</b> 쪽을 고른다."], 
+                          "end": "V는 나이트시티를 떠나 알데칼도와 함께 새로운 길을 찾아 나선다.", 
+                          "ach": "The Star", 
+                          "tip": "보조 임무 <b>폭풍의 기수들</b> 진행 중 시간이 24시간 이상 경과 될 시 미션에 실패하고 엔딩도 볼 수 없으니 주의."}, 
+                      {"id": "sun", "num": "XIX", "ko": "태양", "en": "THE SUN", "route": "로그 루트", "color": "#fcee0a", "glyph": "sun", 
+                          "req": ["조니와의 관계(호감도)가 충분히 높을 것", "로그 관련 퀘스트 「Chippin' In / 조니는 어디에」완료", "로그 관련 퀘스트「Blistering Love / 지독한 사랑」완료"], 
+                          "steps": ["옥상에서 <b>조니에게 맡기는</b> 선택을 한다(로그와 함께 돌입).", "아라사카 타워를 공략한다.", "미코시에서 <b>V가 몸으로 돌아가는</b> 쪽을 고른다."], 
+                          "end": "V는 애프터라이프의 정점에 올라 나이트시티의 진짜 전설이 된다.", 
+                          "ach": "The Sun", 
+                          "tip": "「Chippin' In」에서 조니의 뜻을 존중하는 선택을 하는 것이 핵심이다."}, 
+                      {"id": "temper", "num": "XIV", "ko": "절제", "en": "TEMPERANCE", "route": "조니 엔딩", "color": "#b44bff", "glyph": "temper", 
+                          "req": ["별 또는 태양 루트(혹은 히든 엔딩)로 미코시까지 진행"], 
+                          "steps": ["별·태양·비밀 루트 중 하나로 미코시에 도착한다.", "마지막 대화에서 <b>조니가 몸을 갖도록</b> 선택한다."], 
+                          "end": "V는 블랙월 너머로 떠나고, 조니가 V의 몸으로 새 삶을 시작한다.", 
+                          "ach": "Temperance", 
+                          "tip": "태양 루트 세이브 하나로 태양과 절제를 연달아 볼 수 있다."}, 
+                      {"id": "reaper", "num": "███", "ko": "히든 엔딩", "en": "(DON'T FEAR) THE REAPER", "route": "단독 돌격", "color": "#39ff88", "glyph": "reaper", 
+                          "req": ["조니와의 관계(호감도)가 충분히 높을 것 - 자세한 건 '알아두면 좋은것들'에서", "「Chippin' In / 조니는 어디에」완료"], 
+                          "steps": ["옥상에서 <b>아무 선택도 하지 않고 약 5분간 기다린다.</b>", "조니가 둘이서만 가자고 제안하면 수락한다.", "조력자 없이 아라사카 타워를 단독으로 돌파한다."], 
+                          "end": "성공하면 태양 또는 절제의 변형 결말로 이어진다.", 
+                          "ach": "전용 업적 없음", 
+                          "tip": "난이도가 높고 실패하면 '최소 저항의 길' 엔딩으로 이어진다. 진입 전에 꼭 수동 세이브를 하자."}, 
+                      {"id": "null", "num": "NULL", "ko": "최소 저항의 길", "en": "PATH OF LEAST RESISTANCE", "route": "아무와도 함께하지 않는 결말", "color": "#8a8aa0", "glyph": "null", 
+                          "req": ["조건 없음"], 
+                          "steps": ["옥상에서 <b>모든 제안을 거절하는</b> 선택지를 고른다."], 
+                          "end": "아라사카 타워에 오르지 않은 채 V의 이야기가 끝나고, 지인들의 메시지와 함께 크레딧이 오른다.", 
+                          "ach": "전용 업적 없음", 
+                          "tip": "가장 어두운 결말이다. 감상 전에 참고하자."}
+                    ], "spoil": true}, 
+
+                  "love": 
+                    {"labels": {"req": "CONDITION · 조건", "steps": "QUESTLINE · 퀘스트 라인", "end": "KEY CHOICE · 핵심 선택"}, "spoil": false, 
+                      "cards": [
+                        {"id": "judy", "img": "images/judy.jpg", "pos": "62% 14%", "num": "01", "ko": "주디 알바레스", "en": "JUDY ALVAREZ", "route": "여성 취향 · BD 기술자", "color": "#ff3fa4", "glyph": "fish", 
+                            "req": ["V의 체형과 목소리가 <b>모두 여성형</b>"], 
+                            "steps": ["소멸<span class=\"eng\">Both Sides, Now</span>", "옛 연인<span class=\"eng\">Ex-Factor</span>", "혁명을 이야기하다<span class=\"eng\">Talkin' 'bout a Revolution</span>", "물고기자리<span class=\"eng\">Pisces</span>", "깊이 빠지다<span class=\"eng\">Pyramid Song</span>"], 
+                            "end": "「물고기자리」에서 주디의 편에 서고, 「깊이 빠지다」에서 주디의 마음을 받아 준다. 다음 날 아침 대화에서 <b>새로운 무언가가 시작되는 것 같다</b>를 고르면 연인이 된다.", 
+                            "ach": "", 
+                            "tip": "연인이 되면 주디의 아파트를 은신처로 쓸 수 있다."}, 
+                        {"id": "panam", "img": "images/Panam.webp", "pos": "50% 10%", "num": "02", "ko": "팬앰 팔머", "en": "PANAM PALMER", "route": "남성 취향 · 알데칼도", "color": "#ff7a1a", "glyph": "wheel", 
+                            "req": ["V의 체형이 <b>남성형</b>(목소리는 무관)"], 
+                            "steps": ["폭풍의 기수들<span class=\"eng\">Riders on the Storm</span>", "친구의 작은 도움<span class=\"eng\">With a Little Help from My Friends</span>", "도로의 여왕<span class=\"eng\">Queen of the Highway</span>"], 
+                            "end": "「폭풍의 기수들」에서 팬앰에게 호감을 표시하고, 「도로의 여왕」에서 <b>신경 동기화를 받아들인 뒤</b> 마음을 확인한다.", 
+                            "ach": "", 
+                            "tip": "「별」 엔딩 조건과 같은 퀘스트 라인이라 한 번에 챙기기 좋다. 「폭풍의 기수들」은 시간 제한에 주의."}, 
+                        {"id": "river", "img": "images/river.jpg", "pos": "50% 22%", "num": "03", "ko": "리버 워드", "en": "RIVER WARD", "route": "여성 취향 · 전직 NCPD 형사", "color": "#00f0ff", "glyph": "badge", 
+                            "req": ["V의 체형이 <b>여성형</b>(목소리는 무관)", "보조 임무 「I Fought the Law」에서 리버를 먼저 만나야 이어진다"], 
+                            "steps": ["사냥<span class=\"eng\">The Hunt</span>", "리버를 따라서<span class=\"eng\">Following the River</span>"], 
+                            "end": "「사냥」에서 <b>랜디를 구하고</b> 리버에게 관심을 표현한다. 「리버를 따라서」에서 키스하고 관계를 이어 가겠다고 답한다.", 
+                            "ach": "", 
+                            "tip": "본편과 무관한 보조 임무에서 시작해 가장 놓치기 쉬운 상대다. 「사냥」 전에 수동 세이브 추천."}, 
+                        {"id": "kerry", "img": "images/kerry.jpg", "pos": "52% 12%", "num": "04", "ko": "케리 유로다인", "en": "KERRY EURODYNE", "route": "남성 취향 · 기타리스트", "color": "#b44bff", "glyph": "guitar", 
+                            "req": ["V의 체형과 목소리가 <b>모두 남성형</b>"], 
+                            "steps": ["조니는 어디에?<span class=\"eng\">Chippin' In</span>", "지독한 사랑<span class=\"eng\">Blistering Love</span>", "서프라이즈!<span class=\"eng\">Holdin' On</span>", "두 번째 갈등<span class=\"eng\">Second Conflict</span>", "절정의 순간<span class=\"eng\">A Like Supreme</span>", "질풍노도<span class=\"eng\">Rebel! Rebel!</span>", "듣고 싶지 않아<span class=\"eng\">I Don't Wanna Hear It</span>", "다크 매터<span class=\"eng\">Off the Leash</span>", "빅뱅 이론<span class=\"eng\">Boat Drinks</span>"], 
+                            "end": "「다크 매터」 전까지의 선택은 연애와 무관하다. 「다크 매터」에서 호감을 표시하고, 「빅뱅 이론」 마지막 해변에서 <b>관계를 원한다고</b> 답한다.", 
+                            "ach": "", 
+                            "tip": "앞의 두 퀘스트는 「태양」 엔딩 조건과도 겹친다."}]},
+                  
+                  
+                  "cars": {"labels": {"req": "CONDITION · 조건", "steps": "HOW TO GET · 획득 방법", "end": "NOTE · 참고"}, "spoil": false, "tags": {"pl": "팬텀 리버티", "miss": "어려움", "bike": "바이크", "nomad": "노마드 출신", "race": "레이스", "gig": "픽서 의뢰", "explore": "탐색", "side": "보조 임무", "egg": "이스터에그", "premium": "고급형"}, "cards": [{"id": "semimaru", "num": "01", "ko": "야이바 ARV-Q340 세미마루", "en": "Yaiba ARV-Q340 Semimaru", "tags": ["side", "premium"], "route": "보조 임무 · 고급형", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/semimaru.webp", "thumb": "images/cars-web/thumbs/semimaru.webp", "pos": "50% 50%", "req": ["「사냥 / The Hunt」, 「분노의 질주 / The Beast in Me」 완료"], "steps": ["이어지는 「Motor Breath」 퀘스트에서 획득한다."], "end": "「사냥」은 리버 퀘스트 라인이다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "mordred", "num": "02", "ko": "레이필드 캘리번 \"모드레드\"", "en": "Rayfield Caliburn \"Mordred\"", "tags": ["side", "miss", "premium"], "route": "보조 임무 · 어려움 · 고급형", "color": "#ff003c", "glyph": "wheel", "img": "images/cars-web/mordred.webp", "thumb": "images/cars-web/thumbs/mordred.webp", "pos": "50% 50%", "req": ["「인적 요인 / Transmission」, 「수색 섬멸 / Search and Destroy」, 「분노의 질주 / The Beast in Me」 완료"], "steps": ["이어지는 「자유 / Freedom」 퀘스트에서 획득한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "hoon", "num": "03", "ko": "쿼드라 타입-66 \"훈\"", "en": "Quadra Type-66 \"Hoon\"", "tags": ["side"], "route": "보조 임무", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/hoon.webp", "thumb": "images/cars-web/thumbs/hoon.webp", "pos": "50% 50%", "req": ["왓슨 지역 보조 임무"], "steps": ["「나는 내 차와 사랑에 빠졌다 / I'M IN LOVE WITH MY CAR」 퀘스트를 진행해 획득한다."], "end": "무기가 달린 차량이다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "murkmobile", "num": "04", "ko": "레이필드 캘리번 \"머크모바일\"", "en": "Rayfield Caliburn \"Murkmobile\"", "tags": ["explore", "premium"], "route": "탐색 · 고급형", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/murkmobile.webp", "thumb": "images/cars-web/thumbs/murkmobile.webp", "pos": "50% 50%", "req": ["「갈림길에서 / Ghost Town」 이후", "레벨 <b>25 이상</b>, 길거리 평판 <b>40 이상</b>"], "steps": ["조건을 채운 뒤 <b>특정 터널</b>로 간다.", "터널 안 컨테이너에서 차량을 찾는다."], "end": "게임에서 가장 빠른 차량으로 꼽힌다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "weiler", "num": "05", "ko": "에레라 아웃로 \"와일러\"", "en": "Herrera Outlaw \"Weiler\"", "tags": ["gig", "premium"], "route": "픽서 의뢰 · 고급형", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/weiler.webp", "thumb": "images/cars-web/thumbs/weiler.webp", "pos": "50% 50%", "req": ["<b>엘 카피탄</b>의 차량 탈취 의뢰 8개 완료"], "steps": ["엘 카피탄의 차량 탈취 의뢰를 8개 끝낸다.", "보상으로 차량을 받는다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "charon", "num": "06", "ko": "쿼드라 스포츠 R-7 \"카론\"", "en": "Quadra Sport R-7 \"Charon\"", "tags": ["pl", "premium"], "route": "팬텀 리버티 · 고급형", "color": "#00f0ff", "glyph": "wheel", "img": "images/cars-web/charon.webp", "thumb": "images/cars-web/thumbs/charon.webp", "pos": "50% 50%", "req": ["<b>팬텀 리버티</b> 필요", "「불씨 / Firestarter」, 「타운의 주인 / Run This Town」 완료"], "steps": ["「Moving Heat」 퀘스트를 진행한다.", "바게스트 시설에서 차량을 탈취해 빠져나오면 내 차가 된다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "porsche", "num": "07", "ko": "조니의 포르쉐 911", "en": "Johnny's Porsche 911", "tags": ["side", "premium"], "route": "보조 임무 · 고급형", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/porsche.webp", "thumb": "images/cars-web/thumbs/porsche.webp", "pos": "50% 50%", "req": ["「조니는 어디에 / Chippin' In」 진행"], "steps": ["퀘스트 중 <b>컨테이너</b> 안의 포르쉐를 획득한다."], "end": "「태양」 엔딩·케리 퀘스트 라인과 같은 퀘스트다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "delamain", "num": "08", "ko": "빌레포트 델라메인 캡", "en": "Delamain Cab", "tags": ["side"], "route": "보조 임무", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/delamain.webp", "thumb": "images/cars-web/thumbs/delamain.webp", "pos": "50% 50%", "req": ["<b>델라메인 퀘스트 전부</b> 완료"], "steps": ["델라메인 관련 퀘스트를 모두 끝낸다.", "보상으로 택시를 받는다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "malina", "num": "09", "ko": "말리나 모바일", "en": "Malina-mobile", "tags": ["pl", "miss"], "route": "팬텀 리버티 · 어려움", "color": "#00f0ff", "glyph": "wheel", "img": "images/cars-web/malina.webp", "thumb": "images/cars-web/thumbs/malina.webp", "pos": "50% 50%", "req": ["<b>팬텀 리버티</b> 필요", "「멍하고 혼돈스러운 / Dazed and Confused」"], "steps": ["퀘스트를 진행한다.", "<b>특정 선택지</b>를 골라야 획득할 수 있다."], "end": "선택에 따라 놓칠 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "demiurge", "num": "10", "ko": "손톤 매키나우 \"데미어지\"", "en": "Thorton Mackinaw \"Demiurge\"", "tags": ["egg", "miss"], "route": "이스터에그 · 어려움", "color": "#ff003c", "glyph": "wheel", "img": "images/cars-web/demiurge.webp", "thumb": "images/cars-web/thumbs/demiurge.webp", "pos": "50% 50%", "req": ["<b>FF:06:B5</b> 이스터에그"], "steps": ["FF:06:B5 이스터에그를 끝까지 풀어낸다.", "보상으로 차량을 받는다."], "end": "공략 없이 찾기 어려운 숨겨진 퀘스트다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "jackiearch", "num": "11", "ko": "재키의 튜닝된 아치", "en": "Jackie's Tuned Arch", "tags": ["bike", "nomad", "miss"], "route": "바이크 · 노마드 출신 · 어려움", "color": "#ff003c", "glyph": "wheel", "img": "images/cars-web/jackiearch.webp", "thumb": "images/cars-web/thumbs/jackiearch.webp", "pos": "50% 50%", "req": ["<b>노마드 출신</b> V 전용", "「방문 수령 / The Pickup」 진행"], "steps": ["퀘스트 중 <b>'아치에 손 볼 곳이 많다'</b>를 선택한다.", "재키의 아치가 개조된 버전으로 바뀐다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "rattler", "num": "12", "ko": "손톤 갈레나 GA40xt \"래틀러\"", "en": "Thorton Galena GA40xt \"Rattler\"", "tags": ["nomad"], "route": "노마드 출신", "color": "#ff003c", "glyph": "wheel", "img": "images/cars-web/rattler.webp", "thumb": "images/cars-web/thumbs/rattler.webp", "pos": "50% 50%", "req": ["<b>노마드 출신</b> V 전용"], "steps": ["「These Boots Are Made for Walking」 퀘스트에서 획득한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "itsumade", "num": "13", "ko": "아치 나자레 \"이츠마데\"", "en": "ARCH Nazaré \"Itsumade\"", "tags": ["bike", "explore"], "route": "바이크 · 탐색", "color": "#ff7a1a", "glyph": "wheel", "img": "images/cars-web/itsumade.webp", "thumb": "images/cars-web/thumbs/itsumade.webp", "pos": "50% 50%", "req": ["「노상강도」 완료"], "steps": ["「노상강도」를 끝낸다.", "왓슨 <b>올 푸드 공장</b> 주변에서 바이크를 찾는다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "vtech", "num": "14", "ko": "쿼드라 터보-R V-테크", "en": "Quadra Turbo-R V-Tech", "tags": ["side", "premium"], "route": "보조 임무 · 고급형", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/vtech.webp", "thumb": "images/cars-web/thumbs/vtech.webp", "pos": "50% 50%", "req": ["「의뢰: 인생 작품 / Life's Work」 완료"], "steps": ["「인생 작품」을 끝낸다.", "이어지는 「Sex on Wheels」 퀘스트에서 획득한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "bulitt", "num": "15", "ko": "쿼드라 타입-66 \"BULITT\"", "en": "Quadra Type-66 \"BULITT\"", "tags": ["gig"], "route": "픽서 의뢰", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/bulitt.webp", "thumb": "images/cars-web/thumbs/bulitt.webp", "pos": "50% 50%", "req": ["픽서 <b>디노의 의뢰 전부</b> 완료"], "steps": ["디노의 의뢰를 모두 끝낸다.", "이어지는 「Gas Gas Gas」 퀘스트에서 획득한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "sterling", "num": "16", "ko": "쿼드라 스포츠 R-7 \"스털링\"", "en": "Quadra Sport R-7 \"Sterling\"", "tags": ["pl", "gig"], "route": "팬텀 리버티 · 픽서 의뢰", "color": "#00f0ff", "glyph": "wheel", "img": "images/cars-web/sterling.webp", "thumb": "images/cars-web/thumbs/sterling.webp", "pos": "50% 50%", "req": ["<b>팬텀 리버티</b> 필요", "도그타운 픽서 <b>미스터 핸즈의 의뢰 전부</b> 완료"], "steps": ["미스터 핸즈의 의뢰를 모두 끝낸다.", "이어지는 「Hi Ho Silver Lining」 퀘스트에서 획득한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "cthulhu", "num": "17", "ko": "쿼드라 타입-66 \"크툴루\"", "en": "Quadra Type-66 \"Cthulhu\"", "tags": ["race", "miss"], "route": "레이스 · 어려움", "color": "#ff003c", "glyph": "wheel", "img": "images/cars-web/cthulhu.webp", "thumb": "images/cars-web/thumbs/cthulhu.webp", "pos": "50% 50%", "req": ["레이스 퀘스트 「분노의 질주 / The Beast in Me」"], "steps": ["레이스 진행 중 <b>특정 대화 선택지</b>를 고른다."], "end": "선택지를 놓치면 받을 수 없다. 레이스 시작 전에 세이브하자.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "vigilante", "num": "18", "ko": "쿼드라 스포츠 R-7 \"비질랜티\"", "en": "Quadra Sport R-7 \"Vigilante\"", "tags": ["pl"], "route": "팬텀 리버티", "color": "#00f0ff", "glyph": "wheel", "img": "images/cars-web/vigilante.webp", "thumb": "images/cars-web/thumbs/vigilante.webp", "pos": "50% 50%", "req": ["<b>팬텀 리버티</b> 필요", "「작업 / The Heist」완료"], "steps": ["「작업 / The Heist」을 끝낸다.", "이후 받는 <b>메시지</b>를 따라가 획득한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "vato", "num": "19", "ko": "빌레포트 알바라도 \"바토\"", "en": "Villefort Alvarado \"Vato\"", "tags": ["side"], "route": "보조 임무", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/vato.webp", "thumb": "images/cars-web/thumbs/vato.webp", "pos": "50% 50%", "req": ["「버르장머리 고쳐주기: 글렌 / Beat on the Brat: The Glen」"], "steps": ["글렌의 격투 퀘스트를 진행한다.", "<b>엘 세자르</b>와의 대결 후 획득한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "beast", "num": "20", "ko": "손톤 매키나우 \"비스트\"", "en": "Thorton Mackinaw \"Beast\"", "tags": ["race"], "route": "레이스", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/beast.webp", "thumb": "images/cars-web/thumbs/beast.webp", "pos": "50% 50%", "req": ["레이스 퀘스트 「분노의 질주 / The Beast in Me」"], "steps": ["「분노의 질주」의 레이스를 <b>모두 완료</b>한다.", "보상으로 차량을 받는다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "saguaro", "num": "21", "ko": "손톤 매키나우 \"사구아로\"", "en": "Thorton Mackinaw \"Saguaro\"", "tags": ["gig"], "route": "픽서 의뢰", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/saguaro.webp", "thumb": "images/cars-web/thumbs/saguaro.webp", "pos": "50% 50%", "req": ["배드랜드 픽서 <b>다코타의 의뢰 전부</b> 완료"], "steps": ["다코타의 의뢰를 모두 끝낸다.", "이어지는 「Every Grain of Sand」 퀘스트에서 획득한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "granbutte", "num": "22", "ko": "손톤 콜비 \"그랜 뷰트\"", "en": "Thorton Colby CX410 \"Gran Butte\"", "tags": ["explore"], "route": "탐색", "color": "#fcee0a", "glyph": "wheel", "img": "images/cars-web/granbutte.webp", "thumb": "images/cars-web/thumbs/granbutte.webp", "pos": "50% 50%", "req": ["배드랜드 <b>사막 영화 세트장</b> 구역"], "steps": ["「Dressed to Kill」 퀘스트를 진행한다.", "사막 영화 세트장에서 차량을 입수한다."], "end": "특별한 주의 사항 없음. 조건만 채우면 받을 수 있다.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}, {"id": "bonewrecker", "num": "23", "ko": "미즈타니 시온 \"본레커\"", "en": "Mizutani Shion \"Bonewrecker\"", "tags": ["miss"], "route": "어려움", "color": "#ff003c", "glyph": "wheel", "img": "images/cars-web/bonewrecker.webp", "thumb": "images/cars-web/thumbs/bonewrecker.webp", "pos": "50% 50%", "req": ["팬앰 퀘스트 「친구의 작은 도움 / With a Little Help from My Friends」 진행"], "steps": ["퀘스트 중 팬앰을 돕지 않고 <b>사울에게 알린다</b>.", "퀘스트가 끝나면 차고에 추가된다."], "end": "팬앰과 관련된 선택지다. 팬앰 연애나 「별」 엔딩을 노린다면 진행 전에 세이브해 두자.", "ach": "", "tip": "획득하면 차고에 바로 추가되고, 언제든 호출할 수 있다."}]},
+                  "pl": 
+                    {"cards": [
+                        {"id": "wands", "num": "bwpt", "ko": "지팡이의 왕", "en": "KING OF WANDS", "route": "송버드 편 → 끝까지 지킨다", "color": "#ff7a1a", "glyph": "wands", 
+                            "req": ["「Firestarter / 불씨」에서 <b>송버드의 탈출을 돕는다</b>"], 
+                            "steps": ["송버드 루트로 진행한다.", "「The Killing Moon」에서 송버드를 넘기라는 리드와 <b>맞선다</b>.", "송버드를 끝까지 지켜 탈출시킨다."], 
+                            "end": "송버드는 떠나고, V에게는 그 대가가 남는다.", 
+                            "ach": "King of Wands", 
+                            "tip": "이 결말로 끝내면 본편의 「탑」 엔딩은 볼 수 없다."}, 
+                        {"id": "swords", "num": "nusa", "ko": "칼의 왕", "en": "KING OF SWORDS", "route": "송버드 편 → □에게 넘긴다", "color": "#00f0ff", "glyph": "swords", 
+                            "req": ["「Firestarter / 불씨」에서 <b>송버드의 탈출을 돕는다</b>"], 
+                            "steps": ["송버드 루트로 진행한다.", "「The Killing Moon」에서 <b>송버드를 리드에게 넘긴다</b>."], 
+                            "end": "송버드는 NUS로 송환되고, V에게는 새로운 가능성이 열린다.", 
+                            "ach": "King of Swords", 
+                            "tip": "「탑」 엔딩 해금 조건을 충족한다."}, 
+                        {"id": "pentacles", "num": "0931", "ko": "오망성의 왕", "en": "KING OF PENTACLES", "route": "리드 편 → □를 살린다", "color": "#fcee0a", "glyph": "pentacles", 
+                            "req": ["「Firestarter / 불씨」에서 <b>리드를 돕는다</b>"], 
+                            "steps": ["리드 루트로 진행한다.", "「Somewhat Damaged」 마지막, 송버드의 부탁을 <b>거절하고</b> 그녀를 살려 둔다."], 
+                            "end": "송버드는 FIA의 손에 넘어가고, V는 약속된 보상을 기다린다.", 
+                            "ach": "King of Pentacles", 
+                            "tip": "「탑」 엔딩 해금 조건을 충족한다."}, 
+                        {"id": "cups", "num": "E00Z", "ko": "컵의 왕", "en": "KING OF CUPS", "route": "리드 편 → □의 부탁을 들어준다", "color": "#ff3fa4", "glyph": "cups", 
+                            "req": ["「Firestarter / 불씨」에서 <b>리드를 돕는다</b>"], 
+                            "steps": ["리드 루트로 진행한다.", "「Somewhat Damaged」 마지막, 송버드의 부탁을 <b>받아들인다</b>."], 
+                            "end": "송버드는 V의 곁에서 자신이 고른 마지막을 맞는다.", 
+                            "ach": "King of Cups", 
+                            "tip": "이 결말로 끝내면 「탑」 엔딩은 볼 수 없다."}, 
+                        {"id": "tower", "num": "XVI", "ko": "탑", "en": "THE TOWER", "route": "본편의 새 엔딩", "color": "#ff003c", "glyph": "tower", 
+                            "req": ["팬텀 리버티를 <b>칼의 왕</b> 또는 <b>오망성의 왕</b>으로 마무리"], 
+                            "steps": ["팬텀 리버티를 위 두 결말 중 하나로 끝낸다.", "본편 「Nocturne Op55N1」의 미스티의 에소테리카 옥상으로 간다.", "선택지 중 <b>리드에게 연락한다</b>."], 
+                            "end": "V는 다른 길로 생존을 택하지만, 그 대가는 결코 작지 않다.", 
+                            "ach": "The Tower", 
+                            "tip": "킹 엔딩 4종 + 탑을 모두 보려면 「Firestarter」 직전 세이브가 필수다."},
+                        {"id": "nopl", "num": "piks", "ko": "히든 엔딩", "en": "NO PHANTOM LIBERTY", "route": "최악의 엔딩", "color": "#8a8aa0", "glyph": "null", 
+                          "req": ["팬텀 리버티 진입 퀘스트 「Dog Eat Dog / 골육상쟁」또는 「Lucretia My Reflection」수행 중"], 
+                          "steps": ["미션에서 이탈한다."], 
+                          "end": "팬텀 리버티 메인 스토리 종료.", 
+                          "ach": "전용 업적 없음", 
+                          "tip": "큰 내용은 없고 이스터 에그 정도로 생각하면 된다."}
+                      ], "spoil": true}, 
+                  "info": 
+                    {"cards": [
+                        {"id": "save", "num": "01", "ko": "돌아올 수 없는 지점", "en": "POINT OF NO RETURN", "route": "세이브 관리", "color": "#fcee0a", "glyph": "save", 
+                            "req": ["「Nocturne Op55N1」을 시작하면 엔딩까지 되돌릴 수 없다"], 
+                            "steps": ["진입 전 <b>경고가 뜨면 수동 세이브</b>를 남긴다.", "엔딩 크레딧 후에는 진입 직전 시점으로 돌아와 계속 플레이할 수 있다.", "같은 세이브로 다른 선택지를 골라 엔딩을 하나씩 수집하자."], 
+                            "end": "보조 임무와 팬텀 리버티는 이 지점 이전에 끝내 두는 게 좋다.", 
+                            "ach": "", 
+                            "tip": "세이브 이름에 루트를 적어 두면 헷갈리지 않는다."}, 
+                        {"id": "johnny", "num": "02", "ko": "조니와의 관계", "en": "JOHNNY AFFINITY", "route": "태양 · 비밀 엔딩의 열쇠", "color": "#ff003c", "glyph": "heart", 
+                            "req": ["화면에 수치로 표시되지 않는 숨겨진 값이다", "항상 조니와의 대화에서 그의 말을 존중하는 선택을 하면 좋다."], 
+                            "steps": ["「Chippin' In / 조니는 어디에」에서 선택지가 제일 중요하다.", "<b>아니, 벌써 망쳤다고</b> 선택", "<b>내가 뭘 어떻게 해야 하는데?</b> 선택", "<b>좋아. 단, 두 번째 기회도 날렸으니깐, 이게 마지막이야.</b> 선택", "옥상에서 조니 루트 선택지가 열리면 조건 충족"], 
+                            "end": "관계가 부족하면 태양 루트와 비밀 엔딩 선택지가 아예 나타나지 않는다.", 
+                            "ach": "", 
+                            "tip": "조니와 자주 다투는 선택을 했다면 「Chippin' In」 전 세이브부터 다시 해 보자."}, 
+                        {"id": "routes", "num": "03", "ko": "한 세이브로 전부 보기", "en": "ONE SAVE, ALL ENDINGS", "route": "추천 동선", "color": "#00f0ff", "glyph": "route", 
+                            "req": ["팬앰·로그 퀘스트 라인 완료", "팬텀 리버티 완료(칼의 왕 또는 오망성의 왕)"], 
+                            "steps": ["녹턴 진입 전 세이브 → 최소 저항의 길 → 악마 → 별 → 절제 → 태양 → 탑 순으로 감상.", "히든 엔딩은 난이도가 높으니 마지막에 따로 도전.", "팬텀 리버티 킹 엔딩은 「Firestarter」·분기 미션 직전 세이브로 수집."], 
+                            "end": "세이브만 잘 나눠 두면 한 회차로 모든 결말을 볼 수 있다.", 
+                            "ach": "", 
+                            "tip": "엔딩마다 받는 보상 아이템도 다르니 놓치지 말자."}, 
+                        {"id": "trophy", "num": "04", "ko": "엔딩 업적 목록", "en": "ACHIEVEMENTS", "route": "트로피 사냥꾼용", "color": "#39ff88", "glyph": "trophy", 
+                            "req": ["엔딩 관련 업적 총 9개"], 
+                            "steps": ["본편: <b>The Devil · The Star · The Sun · Temperance</b>", "팬텀 리버티: <b>King of Wands · King of Swords · King of Pentacles · King of Cups</b>", "본편 신규: <b>The Tower</b>"], 
+                            "end": "비밀 엔딩과 최소 저항의 길에는 전용 업적이 없다.", 
+                            "ach": "", 
+                            "tip": "킹 엔딩 4종은 서로 배타적이라 세이브 분기가 필수다."}
+                      ], "spoil": false}};
+
+    const svg=(g)=>`<svg class="glyph" viewBox="0 0 56 56">${G[g]}</svg>`;
+    const ov=document.getElementById('ov'), det=document.getElementById('det'), fx=document.getElementById('fx');
+    document.querySelectorAll('.row').forEach(row=>{const S=DATA[row.dataset.sec];
+    S.cards.forEach(c=>{const b=document.createElement('button');b.className='card';b.style.setProperty('--a',c.color);
+      if(c.img)b.classList.add('has-ph');
+      b.innerHTML=`${c.img?`<div class="ph" style="background-image:url(${c.img});background-position:${c.pos||'50% 20%'}"></div>`:''}<div class="num">${c.num}</div>${svg(c.glyph)}<div class="ko">${c.ko}</div><div class="en">${c.en}</div><div class="rt">${c.route}</div><div class="cta">TAP TO DECRYPT ▸</div>`;
+      b.onclick=()=>open(c,S,b);row.appendChild(b);});});
+    let last=null;
+    function open(c,S,el){const spoil=S.spoil,L=S.labels||{};last=el;det.style.setProperty('--a',c.color);
+    const end = spoil ? `<div class="spo" onclick="this.classList.add('open')"><span>${c.end}</span></div>` : `<div class="plain">${c.end}</div>`;
+    det.innerHTML=`${c.img?`<div class="dimg" style="background-image:url(${c.img});background-position:${c.pos||'50% 20%'}"></div>`:''}<div class="dh">${svg(c.glyph)}<div><div class="num">${c.num} · ${c.route}</div><div class="ko">${c.ko}</div><div class="en">${c.en}</div></div><button class="x" aria-label="닫기">✕ ESC</button></div>
+    <div class="grid"><div class="blk"><h3>${L.req||'REQUIREMENTS · 조건'}</h3><ul>${c.req.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <div class="blk"><h3>${L.steps||'ROUTE · 진행 방법'}</h3><ol>${c.steps.map(r=>`<li>${r}</li>`).join('')}</ol></div>
+    <div class="blk full"><h3>${L.end||(spoil?'OUTCOME · 결말':'NOTE · 정리')}</h3>${end}</div>
+    <div class="blk full"><div class="meta">${c.ach?`<div class="chip"><em>ACHIEVEMENT</em>${c.ach}</div>`:''}<div class="chip"><em>TIP</em>${c.tip}</div></div></div></div>`;
+    det.querySelector('.x').onclick=close;ov.classList.add('on');det.scrollTop=0;
+    const r=el.getBoundingClientRect(),d=det.getBoundingClientRect();
+    det.animate([{transform:`translate(${r.left-d.left}px,${r.top-d.top}px) scale(${r.width/d.width},${r.height/d.height})`,opacity:.4},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+    ov.animate([{opacity:0},{opacity:1}],{duration:250});det.querySelector('.x').focus({preventScroll:true});}
+    function close(){const a=det.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.96)'}],{duration:180});
+    a.onfinish=()=>{ov.classList.remove('on');last&&last.focus({preventScroll:true});};}
+    ov.addEventListener('click',e=>{if(e.target===ov)close();});
+
+    /* ---------- glitch page switching ---------- */
+    const screens=[...document.querySelectorAll('.screen')], links=[...document.querySelectorAll('nav a.l')], pg=document.getElementById('pgn');
+    let idx=Math.max(0,screens.findIndex(s=>'#'+s.id===location.hash)), busy=false;
+    const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    document.getElementById('pgt').textContent=String(document.querySelectorAll('.screen').length).padStart(2,'0');
+    function mark(){document.body.dataset.sec=screens[idx].id;links.forEach((l,i)=>l.classList.toggle('on',i===idx));pg.textContent=String(idx+1).padStart(2,'0');}
+    function burst(){fx.innerHTML='<div class="noise"></div>';const cols=['#fcee0a','#00f0ff','#ff003c','#ffffff'];
+    for(let k=0;k<9;k++){const i=document.createElement('i');i.style.top=(Math.random()*100)+'%';i.style.height=(1+Math.random()*14)+'px';
+      i.style.background=cols[k%4];i.style.opacity=(.35+Math.random()*.4).toFixed(2);i.style.setProperty('--dx',(Math.random()*120-60)+'px');i.style.animationDelay=(Math.random()*.25)+'s';fx.appendChild(i);}
+    setTimeout(()=>fx.innerHTML='',1200);}
+    function go(n){if(busy||n<0||n>=screens.length||n===idx)return;busy=true;
+    const cur=screens[idx],nx=screens[n];idx=n;mark();history.replaceState(null,'','#'+nx.id);
+    if(!RM)burst();cur.classList.add('g-out');
+    setTimeout(()=>{cur.classList.remove('active','g-out');nx.scrollTop=0;nx.classList.add('active','g-in');
+      setTimeout(()=>{nx.classList.remove('g-in');busy=false;cool=true;},RM?250:540);},RM?250:470);}
+    screens[idx].classList.add('active');mark();
+    if(!RM){screens[idx].classList.add('g-in');setTimeout(()=>screens[idx].classList.remove('g-in'),560);}
+    /* wheel */
+    let acc=0,lastW=0,cool=false;
+    addEventListener('wheel',e=>{if(ov.classList.contains('on'))return;
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    const s=screens[idx],dir=Math.sign(e.deltaY);
+    const canDown=s.scrollTop+s.clientHeight<s.scrollHeight-2,canUp=s.scrollTop>2;
+    const now=Date.now(),gap=now-lastW;lastW=now;
+    if((dir>0&&canDown)||(dir<0&&canUp))return;
+    e.preventDefault();
+    if(busy)return; if(cool&&gap<200)return; cool=false;
+    acc+=e.deltaY; if(Math.abs(acc)<20)return; acc=0; go(idx+dir);
+    },{passive:false});
+    /* touch */
+    let ty=0,tx=0,tTop=0;
+    addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
+    addEventListener('touchend',e=>{if(ov.classList.contains('on'))return;const dy=ty-e.changedTouches[0].clientY,dx=tx-e.changedTouches[0].clientX;
+    if(Math.abs(dy)<50||Math.abs(dy)<Math.abs(dx))return;const s=screens[idx];
+    if(dy>0&&s.scrollTop+s.clientHeight<s.scrollHeight-2)return; if(dy<0&&s.scrollTop>2)return; go(idx+(dy>0?1:-1));},{passive:true});
+    /* keys */
+    addEventListener('keydown',e=>{if(ov.classList.contains('on')){if(e.key==='Escape')close();return;}
+    if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(idx+1);}
+    else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(idx-1);}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(screens.length-1);});
+    /* nav */
+    links.forEach((l,i)=>l.addEventListener('click',e=>{e.preventDefault();go(i);}));
+    document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();go(0);});
+    document.querySelector('.down').addEventListener('click',()=>go(1));
+
+    /* ---------- free cars carousel ---------- */
+    (()=>{const S=DATA.cars,L=S.cards,K='nc-free-cars-got';
+    let got=new Set();try{got=new Set(JSON.parse(localStorage.getItem(K)||'[]'));}catch(e){}
+    const save=()=>{try{localStorage.setItem(K,JSON.stringify([...got]));}catch(e){}};
+    const F=[['all','전체'],['pl',S.tags.pl],['miss',S.tags.miss],['premium',S.tags.premium],['bike',S.tags.bike],['todo','미획득']];
+    let f='all',list=L.map((_,i)=>i),cur=0;
+    const $=id=>document.getElementById(id),car=$('car'),view=$('cview'),th=$('cthumbs'),fil=$('cfil');
+    fil.innerHTML=F.map(([k,t])=>`<button class="chipf${k==='all'?' on':''}" data-f="${k}">${t}</button>`).join('')+
+      `<div class="cprog">수집 <b id="cgot">0</b> / ${L.length}<i><span id="cbarv"></span></i></div>`;
+    L.forEach((c,i)=>{const b=document.createElement('button');b.className='cth';b.style.backgroundImage=`url("${c.thumb}")`;b.title=c.ko;b.dataset.i=i;
+      b.onclick=()=>show(list.indexOf(i));th.appendChild(b);});
+    const match=c=>f==='all'||(f==='todo'?!got.has(c.id):f==='miss'?(c.tags.includes('miss')||c.tags.includes('nomad')):c.tags.includes(f));
+    function prog(){$('cgot').textContent=got.size;$('cbarv').style.width=(got.size/L.length*100)+'%';
+      [...th.children].forEach(b=>b.classList.toggle('got',got.has(L[b.dataset.i].id)));}
+    function apply(){list=L.map((c,i)=>match(c)?i:-1).filter(i=>i>=0);
+      [...th.children].forEach(b=>b.style.display=list.includes(+b.dataset.i)?'':'none');show(0,true);}
+    function show(n,quiet){if(!list.length){$('cinfo').innerHTML='<div class="cempty">이 조건에 맞는 차량을 모두 모았어요.</div>';return;}
+      cur=(n+list.length)%list.length;const c=L[list[cur]];car.style.setProperty('--a',c.color);
+      $('cimg').src=c.img;$('cimg').alt=c.en;$('cbg').style.backgroundImage=`url("${c.img}")`;
+      $('cnum').textContent=`${c.num} / ${L.length}`;
+      $('cinfo').innerHTML=`<div class="ko">${c.ko}</div><div class="en">${c.en}</div>
+        <div class="ctags">${c.tags.map(t=>`<span>${S.tags[t]}</span>`).join('')}</div>
+        <div class="csum"><small>WHERE · 어디서</small>${c.req.find(r=>!r.includes('팬텀 리버티</b> 필요'))||c.steps[0]}</div>
+        <div class="cbtns"><button class="cbtn primary" id="cdet">상세 보기 ▸</button><button class="cbtn${got.has(c.id)?' got':''}" id="cgotb">${got.has(c.id)?'✓ 획득 완료':'□ 획득 체크'}</button></div>`;
+      $('cdet').onclick=e=>open(c,S,e.currentTarget);
+      $('cgotb').onclick=()=>{got.has(c.id)?got.delete(c.id):got.add(c.id);save();prog();show(cur,true);};
+      [...th.children].forEach(b=>b.classList.toggle('on',+b.dataset.i===list[cur]));
+      const a=th.children[list[cur]];if(a)th.scrollTo({left:a.offsetLeft-th.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
+      if(!quiet&&!RM){view.classList.remove('sw');void view.offsetWidth;view.classList.add('sw');}
+      const nx=L[list[(cur+1)%list.length]];if(nx){const p=new Image();p.src=nx.img;}}
+    fil.addEventListener('click',e=>{const b=e.target.closest('.chipf');if(!b)return;f=b.dataset.f;
+      fil.querySelectorAll('.chipf').forEach(x=>x.classList.toggle('on',x===b));apply();});
+    $('cprev').onclick=()=>show(cur-1);$('cnext').onclick=()=>show(cur+1);
+    let sx=0,sy=0;view.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+    view.addEventListener('touchend',e=>{const dx=sx-e.changedTouches[0].clientX,dy=sy-e.changedTouches[0].clientY;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(cur+(dx>0?1:-1));},{passive:true});
+    addEventListener('keydown',e=>{if(ov.classList.contains('on')||screens[idx].id!=='cars')return;
+      if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1);}else if(e.key==='ArrowRight'){e.preventDefault();show(cur+1);}});
+    prog();apply();})();
+    </script>
+  </body>
+</html>
